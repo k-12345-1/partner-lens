@@ -8,9 +8,10 @@ Built by Katie Robinson as an independent work sample for a Partnerships Growth 
 
 ## What it does
 
-- **Call list:** puts prospects in priority order. Each one has a contact, a partnership case, and five judgments, including competitive risk and confidence in the evidence.
+- **Call list:** puts prospects in priority order. Each one has a contact, a partnership case, and five judgments, including competitive risk and confidence in the facts.
+- **Investors:** maps investors to the medical providers they back, with why now, what to offer, what to confirm first, and a draft introduction request.
 - **Signals:** shows partner news from the sources it tracks. New events raise a prospect, and old news lowers it.
-- **Briefs:** turns a finished case into a one-page partner brief. See the [MGMA example](briefs/Candid_x_MGMA_Benchmarking_Brief.pdf).
+- **Briefs:** a one-page recommendation for the Head of Partnerships, plus a partner brief for each finished case. See the [MGMA example](briefs/Candid_x_MGMA_Benchmarking_Brief.pdf).
 - **Workspace:** daily tasks, a pipeline, partner materials, event checklists, a scorecard, and team setup.
 
 ## Using it as a team
