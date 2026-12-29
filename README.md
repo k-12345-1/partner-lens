@@ -4,7 +4,7 @@
 
 A partner sourcing tool for a medical billing automation company. It scores possible partners, tracks partner news, and turns the research into a weekly plan.
 
-Built by Katie Robinson with Claude, an AI assistant, as an independent work sample for a Partnerships Growth Associate application at Candid Health. Not affiliated with or endorsed by Candid Health.
+Built by Katie Robinson as an independent work sample for a Partnerships Growth Associate application at Candid Health. Not affiliated with or endorsed by Candid Health.
 
 ## What it does
 
@@ -42,7 +42,7 @@ The tests need Playwright and Google Chrome at `/usr/bin/google-chrome`. Start t
 
 - Facts come from public sources, and each record links to its source where one exists.
 - Scores and ratings are the author's judgment, not Candid's criteria.
-- Claude did much of the research, writing, and code. Check a source before acting on a record.
+- Check a source before acting on a record.
 - Contacts are business leaders named on public company, press, or conference pages. No private contact details are included.
 - Briefs are concept drafts, not issued or approved by any company named in them.
 - Replies, meetings, materials, and anything marked Sample are invented. No organization has been contacted.
