@@ -12,7 +12,7 @@ with sync_playwright() as p:
         cx=b.new_context(viewport={"width":1280,"height":900});f=cx.new_page();f.clock.install(time=t+"T12:00:00");f.goto(U,wait_until="domcontentloaded");f.wait_for_timeout(300);f.clock.run_for(500);f.wait_for_timeout(300)
         print(t,f.eval_on_selector_all("#five button","e=>e.map(x=>x.innerText.replace(/\\s+/g,' ').slice(0,34))"),f.eval_on_selector_all("#nums b","e=>e.map(x=>x.innerText)"))
     g.click('.nav a[href="#signals"]');g.wait_for_timeout(900);g.screenshot(path="/tmp/s1.png",full_page=True);g.click("#sm");print("all rows",g.locator(".si").count())
-    g.locator('#sl [data-o="ECLAT Health and Advantum Health"]').first.click();g.evaluate("document.querySelectorAll('#dc details').forEach(d=>d.open=true)");print(T("#dc summary"));g.click('[data-cp="msg"]');g.wait_for_timeout(200);print("clip:",g.evaluate("navigator.clipboard.readText()")[:80]);g.keyboard.press("Escape")
+    g.locator('#sl [data-o="Enhanced Healthcare Partners"]').first.click();g.evaluate("document.querySelectorAll('#dc details').forEach(d=>d.open=true)");print(T("#dc summary"));g.click('[data-cp="msg"]');g.wait_for_timeout(200);print("clip:",g.evaluate("navigator.clipboard.readText()")[:80]);g.keyboard.press("Escape")
     g.click('.nav a[href="#prospects"]')
     if g.is_visible("#csv"):
         g.click("#csv");g.wait_for_timeout(300);print("csv",str(g.evaluate("JSON.stringify(window.__dl)"))[:420])

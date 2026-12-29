@@ -11,7 +11,7 @@ with sync_playwright() as p:
     g.click('[data-go="Sample EHR company"]');print("toast",T("#toast"));print(T(".big"));g.click("[data-undo]");print("undo",T(".big"))
     g.locator(".it [data-s]").first.click();print("added next",T(".big"),T("#toast"))
     g.click('[data-wt="1"]');print(T(".col h3"));g.screenshot(path="/tmp/w1.png")
-    g.click('[data-m="MGMA"][data-i="1"]');print(T(".col h3"));g.click('[data-m="MGMA"][data-i="-1"]');print("back",T(".col h3"))
+    g.click('[data-m="MGMA"][data-i="1"]');g.wait_for_timeout(300);print("blocked",g.is_visible("#d"),T("#toast"));[g.check(f"#dc [data-ck='{i}']") for i in range(3)];g.keyboard.press("Escape");g.click('[data-m="MGMA"][data-i="1"]');print(T(".col h3"));g.click('[data-m="MGMA"][data-i="-1"]');print("back",T(".col h3"))
     g.click('.pc [data-o="MGMA"]');g.evaluate("document.querySelectorAll('#dc details').forEach(d=>d.open=true)");g.fill("#cnt2","call Tuesday");g.select_option("#cow","Channel lead");g.click('[data-mm="2"]');print("m3",T("#msg")[0][:60],"| note:",g.input_value("#cnt2"),"| owner:",g.input_value("#cow"));g.screenshot(path="/tmp/w1d.png");g.keyboard.press("Escape")
     g.click('[data-wt="2"]');g.screenshot(path="/tmp/w2.png");g.fill("#nmt","Test deck");g.click('[data-form=mat] button');print("mats",g.locator(".mt").count())
     g.click('[data-wt="3"]');g.screenshot(path="/tmp/w3.png");g.fill("#net","Spring event");g.click('[data-form=ev] button');print("evs",g.locator(".ev").count());g.locator(".ck input:not(:checked)").first.click()
