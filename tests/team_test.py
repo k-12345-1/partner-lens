@@ -32,7 +32,7 @@ with sync_playwright() as p:
     g.goto(U);g.wait_for_timeout(300);g.click(".hero [data-tr]");g.keyboard.press("Escape");g.wait_for_timeout(200);print("esc: tour visible",g.is_visible("#tour"));g.click('#tour .go');g.wait_for_timeout(200);print(T("#tour b"))
     m=b.new_context(viewport={"width":390,"height":844}).new_page();m.on("pageerror",lambda e:errs.append(str(e)));m.goto(U,wait_until="domcontentloaded");m.wait_for_timeout(500);print("m",m.evaluate("document.documentElement.scrollWidth"));m.screenshot(path="/tmp/n0.png");pass
     m.click(".hero [data-tr]");m.wait_for_timeout(300);m.screenshot(path="/tmp/n2.png");m.click('[data-tr="-1"]');m.keyboard.press("Escape")
-    for h in("#brief","#prospects","#signals","#playbook","#method","#about","#map","#workspace"):
+    for h in("#brief","#prospects","#signals","#playbook","#method","#map","#workspace"):
         m.goto(U+h);m.wait_for_timeout(400);print(h,m.evaluate("document.documentElement.scrollWidth"));m.screenshot(path=f"/tmp/n{h[1:]}.png")
     m.click('[data-wt="5"]');print("team",m.evaluate("document.documentElement.scrollWidth"))
     print("errors",errs);b.close()

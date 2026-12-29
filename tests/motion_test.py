@@ -6,7 +6,7 @@ with sync_playwright() as p:
         g=b.new_context(viewport={"width":w,"height":h}).new_page();g.on("pageerror",lambda e:errs.append(str(e)));g.goto(U,wait_until="domcontentloaded");g.wait_for_timeout(2300)
         print(w,"overflow",g.evaluate("document.documentElement.scrollWidth"),"h1",g.evaluate("(()=>{const e=document.querySelector('h1'),r=document.createRange();r.selectNodeContents(e);const q=r.getBoundingClientRect();return [Math.round(q.left),Math.round(q.right),Math.round(q.height)]})()"));g.screenshot(path=f"/tmp/l{w}.png")
         if w in(1465,390):
-            for i,x in enumerate(["#signals","#map","#prospects","#about","#playbook","#method"]):
+            for i,x in enumerate(["#signals","#map","#prospects","#playbook","#method"]):
                 g.evaluate("x=>{location.hash=x}",x);g.wait_for_timeout(1400);g.screenshot(path=f"/tmp/s{w}_{i}.png")
                 if w==1465: print(x,"nav light",g.evaluate("document.querySelector('.nav').classList.contains('lt')"),"seen",g.evaluate("x=>document.querySelector(x+' .in').classList.contains('seen')",x))
     g=b.new_context(viewport={"width":1465,"height":780}).new_page();g.on("pageerror",lambda e:errs.append(str(e)));g.goto(U,wait_until="domcontentloaded");g.wait_for_timeout(700);n=[g.inner_text("#spot h3")]
