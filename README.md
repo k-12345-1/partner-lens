@@ -1,5 +1,7 @@
 # Partner Lens
 
+**[Open the working page](https://k-12345-1.github.io/partner-lens/)**
+
 A partner sourcing tool for a medical billing automation company. It scores possible partners, tracks partner news, and turns the research into a weekly plan.
 
 Built by Katie Robinson as an independent work sample for a Partnerships Growth Associate application at Candid Health. Not affiliated with or endorsed by Candid Health.
