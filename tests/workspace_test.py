@@ -12,14 +12,14 @@ with sync_playwright() as p:
     g.locator(".it [data-s]").first.click();print("added next",T(".big"),T("#toast"))
     g.click('[data-wt="1"]');print(T(".col h3"));g.screenshot(path="/tmp/w1.png")
     g.click('[data-m="MGMA"][data-i="1"]');print(T(".col h3"));g.click('[data-m="MGMA"][data-i="-1"]');print("back",T(".col h3"))
-    g.click('.pc [data-o="MGMA"]');g.fill("#cnt2","call Tuesday");g.select_option("#cow","Channel lead");g.click('[data-mm="2"]');print("m3",T("#msg")[0][:60],"| note:",g.input_value("#cnt2"),"| owner:",g.input_value("#cow"));g.screenshot(path="/tmp/w1d.png");g.keyboard.press("Escape")
+    g.click('.pc [data-o="MGMA"]');g.evaluate("document.querySelectorAll('#dc details').forEach(d=>d.open=true)");g.fill("#cnt2","call Tuesday");g.select_option("#cow","Channel lead");g.click('[data-mm="2"]');print("m3",T("#msg")[0][:60],"| note:",g.input_value("#cnt2"),"| owner:",g.input_value("#cow"));g.screenshot(path="/tmp/w1d.png");g.keyboard.press("Escape")
     g.click('[data-wt="2"]');g.screenshot(path="/tmp/w2.png");g.fill("#nmt","Test deck");g.click('[data-form=mat] button');print("mats",g.locator(".mt").count())
     g.click('[data-wt="3"]');g.screenshot(path="/tmp/w3.png");g.fill("#net","Spring event");g.click('[data-form=ev] button');print("evs",g.locator(".ev").count());g.locator(".ck input:not(:checked)").first.click()
-    g.click("[data-add]");g.fill("#an","<b>Acme</b> Health");g.fill("#aw","Fast growing");g.fill("#ae","you opened three clinics.");g.screenshot(path="/tmp/add.png");g.click('[data-form=new] button');g.wait_for_timeout(100);print("new",T("#dn"),T("#msg"));g.keyboard.press("Escape")
+    g.click("[data-add]");g.fill("#an","<b>Acme</b> Health");g.fill("#aw","Fast growing");g.fill("#ae","you opened three clinics.");g.screenshot(path="/tmp/add.png");g.click('[data-form=new] button');g.wait_for_timeout(100);g.evaluate("document.querySelectorAll('#dc details').forEach(d=>d.open=true)");print("new",T("#dn"),T("#msg"));g.keyboard.press("Escape")
     g.click("[data-add]");g.fill("#an","mgma");g.fill("#aw","x");g.click('[data-form=new] button');print("dup",T("#er"));g.keyboard.press("Escape")
     g.click('[data-wt="4"]');print(T(".big"),T("tbody tr"));print(T("#wk")[0]);g.screenshot(path="/tmp/w4.png",full_page=True)
     g.reload(wait_until="domcontentloaded");g.wait_for_timeout(300);print("persist",g.evaluate("Object.keys(JSON.parse(localStorage['partner-lens-work']).cards).length"),g.is_visible("#vw"))
-    g.click("[data-clr]");print("cleared",T(".big"),T("tbody tr"));g.click('.nav a[href="#map"]');g.wait_for_timeout(700);print("overview",g.is_visible("#vo"),g.evaluate("scrollY")>300,g.locator(".chip",has_text="Acme").count())
+    g.click("[data-clr]");print("cleared",T(".big"),T("tbody tr"));g.click('.nav a[href="#prospects"]');g.wait_for_timeout(700);print("overview",g.is_visible("#vo"),g.locator(".chip",has_text="Acme").count())
     for w in(390,720):
         m=b.new_context(viewport={"width":w,"height":850}).new_page();m.on("pageerror",lambda e:errs.append(str(e)));m.goto(U+"#workspace",wait_until="domcontentloaded");m.wait_for_timeout(300)
         for i in range(5):
