@@ -25,14 +25,12 @@ with sync_playwright() as p:
     g.click('.nav a[href="#prospects"]');g.wait_for_timeout(300)
     with g.expect_download() as d: g.click("#csv")
     d.value.save_as("/tmp/x.csv");print(open("/tmp/x.csv").read()[:700])
-    g.goto(U);g.wait_for_timeout(500);g.click(".hero [data-tr]")
-    for i in range(4):
-        g.wait_for_timeout(350);print("tour",T("#tour b"),g.is_visible("#d"),g.evaluate("location.hash"));g.screenshot(path=f"/tmp/tour{i}.png");g.click("#tour .go")
-    print("ended",g.is_hidden("#tour"))
-    g.goto(U);g.wait_for_timeout(300);g.click(".hero [data-tr]");g.keyboard.press("Escape");g.wait_for_timeout(200);print("esc: tour visible",g.is_visible("#tour"));g.click('#tour .go');g.wait_for_timeout(200);print(T("#tour b"))
     m=b.new_context(viewport={"width":390,"height":844}).new_page();m.on("pageerror",lambda e:errs.append(str(e)));m.goto(U,wait_until="domcontentloaded");m.wait_for_timeout(500);print("m",m.evaluate("document.documentElement.scrollWidth"));m.screenshot(path="/tmp/n0.png");pass
-    m.click(".hero [data-tr]");m.wait_for_timeout(300);m.screenshot(path="/tmp/n2.png");m.click('[data-tr="-1"]');m.keyboard.press("Escape")
     for h in("#brief","#prospects","#signals","#playbook","#method","#map","#workspace"):
         m.goto(U+h);m.wait_for_timeout(400);print(h,m.evaluate("document.documentElement.scrollWidth"));m.screenshot(path=f"/tmp/n{h[1:]}.png")
     m.click('[data-wt="5"]');print("team",m.evaluate("document.documentElement.scrollWidth"))
+    for h in("","#workspace","#prospects"):
+        g.goto(U+h);g.reload();g.wait_for_timeout(700)
+        for y in(0,900):
+            g.evaluate("y=>scrollTo(0,y)",y);g.wait_for_timeout(600);print("cta",h,y,g.evaluate("(()=>{const c=getComputedStyle(document.querySelector('a.cta'));return [c.color,c.backgroundColor]})()"))
     print("errors",errs);b.close()
